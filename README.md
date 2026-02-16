@@ -57,6 +57,14 @@ This starts:
 - TypeScript watch for Electron main/preload
 - Electron with auto-reload
 
+### 2b) Start like production (local smoke test)
+
+```bash
+npm run start
+```
+
+This builds main + renderer, then launches Electron from compiled output.
+
 ### 3) Package build
 
 ```bash
@@ -123,6 +131,12 @@ AILens supports hold-to-record voice capture for assistant prompts:
 
 If transcription returns empty text, AILens falls back to: `Explain this screen.`
 
+## Voice output controls
+
+- **Auto speak assistant replies** is configured in **Settings → General**.
+- **Cancel** in chat cancels the active request and also stops active voice playback.
+- **Stop Voice** immediately stops text-to-speech playback.
+
 ### Local whisper.cpp transcription
 
 You can run transcription locally with `whisper.cpp`:
@@ -132,15 +146,28 @@ You can run transcription locally with `whisper.cpp`:
 3. In Settings → General:
   - Enable Push-to-Talk
   - Set **Transcription provider** to **Local whisper.cpp (CLI)**
-  - Set **whisper.cpp binary path**
-  - Set **whisper.cpp model path**
+  - Set **whisper.cpp binary path** (you can use the `...` button to browse)
+  - Set **whisper.cpp model path** (you can use the `...` button to browse)
 
 Notes:
 
 - This keeps transcription fully local.
 - If transcription fails, chat falls back to screenshot analysis with `Explain this screen.`
+- On startup, AILens validates whisper paths when whisper.cpp is selected and shows a clear status message if paths are invalid.
 
 The About dialog shows app/runtime details including app version, Electron, Chromium, and Node.js versions.
+
+## GitHub push (optional)
+
+If you are starting from a local folder:
+
+```bash
+git init
+git remote add origin https://github.com/rmorgan1973/ailens
+git add .
+git commit -m "Initial commit"
+git push -u origin master
+```
 
 ## App icon files
 
