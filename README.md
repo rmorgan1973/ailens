@@ -1,6 +1,33 @@
 # AILens (Electron + React + TypeScript)
 
-Starter desktop app scaffold for chat + screen-capture vision prompts.
+AILens is a desktop AI copilot for understanding what is on your screen and helping you act on it quickly.
+
+It combines screenshot capture, OCR, app/window metadata, optional voice input (PTT), and LLM reasoning to answer questions about the current context of your work.
+
+## Purpose
+
+AILens is built for moments where switching tabs, searching manually, or re-explaining context is slow. Instead of asking a model in the abstract, you can ask with immediate visual context from your live desktop.
+
+## Typical use cases
+
+- Explain unfamiliar UI, forms, dashboards, charts, dialogs, or error messages
+- Summarize what changed on screen and what to do next
+- Interpret chat/email tone and intent from visible text
+- Compare options shown on screen (plans, prices, compatibility choices)
+- Use push-to-talk for hands-free “what am I looking at?” workflows
+
+## Who this helps
+
+- Support and operations teams triaging tools quickly
+- Developers and power users debugging UI-heavy workflows
+- Anyone juggling multiple apps who needs fast contextual answers
+
+## How it works (quick flow)
+
+1. Capture active window (or full screen) via hotkey or button.
+2. Extract visible text + metadata and assemble model context.
+3. Ask a follow-up in chat (typed or voice transcript).
+4. Receive a grounded response with optional voice playback.
 
 ## MVP included
 
