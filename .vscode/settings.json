@@ -1,0 +1,35 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "npm install": true,
+        "Get-Command": true,
+        "&": true,
+        "ForEach-Object": true,
+        "where.exe": true,
+        "/^\\$nvmHome='C:\\\\Users\\\\rmorgan\\\\AppData\\\\Local\\\\nvm'; \\$nvmSymlink='C:\\\\nvm4w\\\\nodejs'; \\$env:NVM_HOME=\\$nvmHome; \\$env:NVM_SYMLINK=\\$nvmSymlink; if\\(-not \\(\\$env:Path -split ';' \\| Where-Object \\{ \\$_ -eq \\$nvmHome \\}\\)\\)\\{ \\$env:Path = \"\\$nvmHome;\\$env:Path\" \\}; if\\(-not \\(\\$env:Path -split ';' \\| Where-Object \\{ \\$_ -eq \\$nvmSymlink \\}\\)\\)\\{ \\$env:Path = \"\\$nvmSymlink;\\$env:Path\" \\}; npm -v; npm install$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^\\$nvmHome='C:\\\\Users\\\\rmorgan\\\\AppData\\\\Local\\\\nvm'; \\$nvmSymlink='C:\\\\nvm4w\\\\nodejs'; \\$env:NVM_HOME=\\$nvmHome; \\$env:NVM_SYMLINK=\\$nvmSymlink; if\\(-not \\(\\$env:Path -split ';' \\| Where-Object \\{ \\$_ -eq \\$nvmHome \\}\\)\\)\\{ \\$env:Path = \"\\$nvmHome;\\$env:Path\" \\}; if\\(-not \\(\\$env:Path -split ';' \\| Where-Object \\{ \\$_ -eq \\$nvmSymlink \\}\\)\\)\\{ \\$env:Path = \"\\$nvmSymlink;\\$env:Path\" \\}; Get-Command npm \\| Format-List Name,Source,CommandType; cmd /c npm --version; Write-Host \"npm exit code:\" \\$LASTEXITCODE; cmd /c npm install; Write-Host \"install exit code:\" \\$LASTEXITCODE$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^\\$nvmHome='C:\\\\Users\\\\rmorgan\\\\AppData\\\\Local\\\\nvm'; \\$nvmSymlink='C:\\\\nvm4w\\\\nodejs'; \\$env:NVM_HOME=\\$nvmHome; \\$env:NVM_SYMLINK=\\$nvmSymlink; if\\(-not \\(\\$env:Path -split ';' \\| Where-Object \\{ \\$_ -eq \\$nvmHome \\}\\)\\)\\{ \\$env:Path = \"\\$nvmHome;\\$env:Path\" \\}; if\\(-not \\(\\$env:Path -split ';' \\| Where-Object \\{ \\$_ -eq \\$nvmSymlink \\}\\)\\)\\{ \\$env:Path = \"\\$nvmSymlink;\\$env:Path\" \\}; cmd /c npm run build:main; \\$code1=\\$LASTEXITCODE; cmd /c npm run build:renderer; \\$code2=\\$LASTEXITCODE; Write-Host \"build:main exit code:\" \\$code1; Write-Host \"build:renderer exit code:\" \\$code2$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^\\$nvmHome='C:\\\\Users\\\\rmorgan\\\\AppData\\\\Local\\\\nvm'; \\$nvmSymlink='C:\\\\nvm4w\\\\nodejs'; \\$env:NVM_HOME=\\$nvmHome; \\$env:NVM_SYMLINK=\\$nvmSymlink; if\\(-not \\(\\$env:Path -split ';' \\| Where-Object \\{ \\$_ -eq \\$nvmHome \\}\\)\\)\\{ \\$env:Path = \"\\$nvmHome;\\$env:Path\" \\}; if\\(-not \\(\\$env:Path -split ';' \\| Where-Object \\{ \\$_ -eq \\$nvmSymlink \\}\\)\\)\\{ \\$env:Path = \"\\$nvmSymlink;\\$env:Path\" \\}; cmd /c npm run build:main; \\$code1=\\$LASTEXITCODE; cmd /c npm run build; \\$code2=\\$LASTEXITCODE; Write-Host \"build:main exit code:\" \\$code1; Write-Host \"build exit code:\" \\$code2$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "Test-Path": true,
+        "/^\\$nvmHome='C:\\\\Users\\\\rmorgan\\\\AppData\\\\Local\\\\nvm'; \\$nvmSymlink='C:\\\\nvm4w\\\\nodejs'; \\$env:NVM_HOME=\\$nvmHome; \\$env:NVM_SYMLINK=\\$nvmSymlink; if\\(-not \\(\\$env:Path -split ';' \\| Where-Object \\{ \\$_ -eq \\$nvmHome \\}\\)\\)\\{ \\$env:Path = \"\\$nvmHome;\\$env:Path\" \\}; if\\(-not \\(\\$env:Path -split ';' \\| Where-Object \\{ \\$_ -eq \\$nvmSymlink \\}\\)\\)\\{ \\$env:Path = \"\\$nvmSymlink;\\$env:Path\" \\}; cmd /c npm run build$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^\\$nvmHome='C:\\\\Users\\\\rmorgan\\\\AppData\\\\Local\\\\nvm'; \\$nvmSymlink='C:\\\\nvm4w\\\\nodejs'; \\$env:NVM_HOME=\\$nvmHome; \\$env:NVM_SYMLINK=\\$nvmSymlink; if\\(-not \\(\\$env:Path -split ';' \\| Where-Object \\{ \\$_ -eq \\$nvmHome \\}\\)\\)\\{ \\$env:Path = \"\\$nvmHome;\\$env:Path\" \\}; if\\(-not \\(\\$env:Path -split ';' \\| Where-Object \\{ \\$_ -eq \\$nvmSymlink \\}\\)\\)\\{ \\$env:Path = \"\\$nvmSymlink;\\$env:Path\" \\}; cmd /c npm run dev$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "ollama": true
+    }
+}

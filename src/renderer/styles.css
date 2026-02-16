@@ -1,0 +1,279 @@
+:root {
+  font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.35;
+  --bg: #111317;
+  --text: #e8eaed;
+  --surface: #161b22;
+  --surface-muted: #1d222b;
+  --border: #2f3743;
+  --status-badge-bg: #11161d;
+  --input-bg: #11161d;
+  --button-bg: #222a35;
+  --button-bg-active: #2b3442;
+  --status-pending: #f0ad4e;
+  --status-success: #3ba55d;
+  --status-error: #d9534f;
+}
+
+:root[data-theme='light'] {
+  --bg: #f4f6fa;
+  --text: #111827;
+  --surface: #ffffff;
+  --surface-muted: #f9fafb;
+  --border: #d0d7de;
+  --status-badge-bg: #ffffff;
+  --input-bg: #ffffff;
+  --button-bg: #f3f4f6;
+  --button-bg-active: #e5e7eb;
+  --status-pending: #8a6d3b;
+  --status-success: #2e7d32;
+  --status-error: #c62828;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+html,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px;
+  gap: 10px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  margin: 0;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  max-width: 65%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: var(--status-badge-bg);
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+}
+
+.statusDot.connected {
+  background: var(--status-success);
+}
+
+.statusDot.checking {
+  background: var(--status-pending);
+}
+
+.statusDot.disconnected {
+  background: var(--status-error);
+}
+
+.messages {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface);
+}
+
+.message {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  white-space: pre-wrap;
+}
+
+.message.user {
+  background: var(--surface-muted);
+}
+
+.message.assistant {
+  background: var(--surface);
+}
+
+.inputRow {
+  display: flex;
+  gap: 8px;
+}
+
+.inputRow input {
+  flex: 1;
+}
+
+.settingsPage {
+  width: 100%;
+  min-height: 0;
+  gap: 8px;
+}
+
+.presetRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.settingsForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.settingsForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settingsTabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+}
+
+.settingsTab {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--button-bg);
+  padding: 4px 10px;
+  color: var(--text);
+}
+
+.settingsTab.active {
+  background: var(--surface);
+  border-color: var(--border);
+  font-weight: 600;
+}
+
+.settingsTabPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.toggleField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.toggleHeader {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggleHeader input[type='checkbox'] {
+  margin: 0;
+}
+
+.buttonRow {
+  display: flex;
+  gap: 8px;
+  row-gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.statusLine {
+  min-height: 20px;
+  margin: 0;
+}
+
+.statusLine.pending {
+  color: var(--status-pending);
+}
+
+.statusLine.success {
+  color: var(--status-success);
+}
+
+.statusLine.error {
+  color: var(--status-error);
+}
+
+.micStatusLine {
+  margin-top: 2px;
+}
+
+.micStatusLine.available {
+  color: var(--status-success);
+}
+
+.micStatusLine.unavailable {
+  color: var(--status-error);
+}
+
+input,
+select,
+textarea,
+button {
+  background: var(--input-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+button {
+  background: var(--button-bg);
+}
+
+button:hover {
+  background: var(--button-bg-active);
+}
+
+.logField {
+  flex: 1;
+  min-height: 120px;
+}
+
+.logField textarea {
+  flex: 1;
+  min-height: 100px;
+  width: 100%;
+  resize: vertical;
+  font-family: "Cascadia Mono", "Consolas", "SFMono-Regular", "Menlo", "Courier New", monospace;
+}

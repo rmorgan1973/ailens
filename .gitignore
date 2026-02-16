@@ -1,0 +1,24 @@
+node_modules/
+dist/
+dist-electron/
+release/
+*.log
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Build and tooling
+coverage/
+.vite/
+*.tsbuildinfo
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+
+# Runtime/temp artifacts
+tmp/
+temp/
+*.tmp
