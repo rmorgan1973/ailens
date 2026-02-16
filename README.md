@@ -1,12 +1,20 @@
 # AILens (Electron + React + TypeScript)
 
-AILens is a desktop AI copilot for understanding what is on your screen and helping you act on it quickly.
+AILens is an on-demand desktop assistant that explains what’s on your screen when you ask. It does not automate actions or run continuously.
 
-It combines screenshot capture, OCR, app/window metadata, optional voice input (PTT), and LLM reasoning to answer questions about the current context of your work.
+It combines screenshot capture, OCR, app/window metadata, optional voice input (PTT), and model analysis to explain what’s visible and suggest neutral next steps.
 
 ## Purpose
 
 AILens is built for moments where switching tabs, searching manually, or re-explaining context is slow. Instead of asking a model in the abstract, you can ask with immediate visual context from your live desktop.
+
+## Non-goals (important)
+
+AILens:
+
+- does not monitor your screen continuously
+- does not click buttons, type, trade, or execute actions on your behalf
+- does not provide financial/legal/medical advice
 
 ## Typical use cases
 
@@ -51,10 +59,17 @@ AILens is built for moments where switching tabs, searching manually, or re-expl
   1. Tries OS keychain via `keytar` (optional dependency).
   2. Falls back to local encrypted storage using Electron `safeStorage` when available.
 
+## Optional web lookup
+
+AILens can optionally fetch external snippets for context (for example game items, error messages, or UI terms).
+
+- This is opt-in via Settings.
+- Queries are derived from on-screen text and your prompt.
+- If disabled, AILens stays local except for your chosen LLM/transcription provider.
+
 ## Active-window capture implementation note
 
-Cross-platform exact active-window image capture is not uniformly reliable from Electron alone.
-This MVP uses a practical approach:
+Cross-platform exact active-window image capture is not uniformly reliable from Electron alone. AILens uses a pragmatic method:
 
 1. Capture full screen.
 2. Get active-window bounds (`get-windows`).
@@ -62,17 +77,21 @@ This MVP uses a practical approach:
 
 If active-window bounds are unavailable due OS/privacy limitations, it falls back to full-screen and returns a note.
 
+Minor variation due to display DPI scaling is expected across multi-monitor setups.
+
+For debugging capture quality, use **Open Last Screenshot** (and **Open Last Zoom Screenshot**) in Settings.
+
 ## Run locally
 
 For detailed local setup (Ollama + whisper.cpp + troubleshooting), see [LOCAL_SETUP.md](LOCAL_SETUP.md).
 
-### 1) Install
+### Install
 
 ```bash
 npm install
 ```
 
-### 2) Start in development
+### Development run
 
 ```bash
 npm run dev
@@ -84,7 +103,7 @@ This starts:
 - TypeScript watch for Electron main/preload
 - Electron with auto-reload
 
-### 2b) Start like production (local smoke test)
+### Production-style smoke test
 
 ```bash
 npm run start
@@ -92,7 +111,7 @@ npm run start
 
 This builds main + renderer, then launches Electron from compiled output.
 
-### 3) Package build
+### Package build
 
 ```bash
 npm run build
@@ -256,6 +275,14 @@ Microphone access is also required for Push-to-Talk:
 - Enable access for AILens/Electron
 
 If microphone access is denied or no input device exists, PTT will show a clear chat error and manual typing still works.
+
+## Quick troubleshooting
+
+- Blank capture on macOS: enable Screen Recording permission.
+- PTT not recording: enable Microphone permission and confirm an input device exists.
+- Hotkey does not fire: choose a different global shortcut (some apps reserve combos).
+- OCR seems empty: try Full Screen mode or increase zoom-crop size.
+- Ollama errors: confirm Base URL ends with `/v1` and model supports images.
 
 ## IPC channels
 
