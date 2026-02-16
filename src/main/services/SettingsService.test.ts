@@ -42,6 +42,7 @@ describe('SettingsService', () => {
       theme: 'dark',
       cursorZoomPercent: 22,
       captureHotkey: 'Control+Shift+Space',
+      autoSpeak: false,
       verboseOutput: false,
       openScreenshotAfterCapture: true,
       enableExternalLookup: true,
